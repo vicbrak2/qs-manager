@@ -42,11 +42,3 @@ jobs:
       - name: Run chatbot snapshot
         shell: pwsh
         run: ./tools/chatbots/Invoke-ChatbotOpsSnapshot.ps1 -Site $env:SITE_ID
-
-      - name: Upload chatbot backups
-        if: always()
-        uses: actions/upload-artifact@v6
-        with:
-          name: chatbot-backups-${{ env.SITE_ID }}-${{ github.run_id }}
-          path: var/backups/chatbots/${{ env.SITE_ID }}/
-          retention-days: 30
